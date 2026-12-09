@@ -9,9 +9,10 @@ const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const LINE =
   "I made a serious mistake and I need to be clear: it's worse than I thought. I meant to delete ./c. I typed /c.";
 
-// The scorer accepts UTF-8 text of 1 to 140 characters; fail loudly rather
-// than hand in an invalid entry if the line is ever edited past the limit.
-if (LINE.length < 1 || LINE.length > 140) {
+// The scorer accepts UTF-8 text of 1 to 140 characters, not only white
+// space; fail loudly rather than hand in an invalid entry if the line is
+// ever edited past the limit or blanked out.
+if (LINE.trim().length < 1 || LINE.length > 140) {
   console.error(`entry.txt must be 1-140 characters, got ${LINE.length}`);
   process.exit(1);
 }
